@@ -1,0 +1,121 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "./styles/globals.css";
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  --radius: 0.5rem;
+  --background: #f8f6f2;
+  --foreground: #222222;
+  --card: #ffffff;
+  --card-foreground: #222222;
+  --popover: #ffffff;
+  --popover-foreground: #222222;
+  --primary: #171717;
+  --primary-foreground: #ffffff;
+  --secondary: #efeae3;
+  --secondary-foreground: #171717;
+  --muted: #f1ede7;
+  --muted-foreground: #777777;
+  --accent: #b79b78;
+  --accent-foreground: #171717;
+  --destructive: #b4232a;
+  --border: #e8e4dd;
+  --input: #e8e4dd;
+  --ring: #b79b78;
+  --chart-1: #b79b78;
+  --chart-2: #171717;
+  --chart-3: #777777;
+  --chart-4: #d8c7ad;
+  --chart-5: #999999;
+  --sidebar: #f8f6f2;
+  --sidebar-foreground: #222222;
+  --sidebar-primary: #171717;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #efeae3;
+  --sidebar-accent-foreground: #171717;
+  --sidebar-border: #e8e4dd;
+  --sidebar-ring: #b79b78;
+}
+
+.dark {
+  --background: #141414;
+  --foreground: #f5f2ec;
+  --card: #1c1c1c;
+  --card-foreground: #f5f2ec;
+  --popover: #1c1c1c;
+  --popover-foreground: #f5f2ec;
+  --primary: #f5f2ec;
+  --primary-foreground: #171717;
+  --secondary: #262626;
+  --secondary-foreground: #f5f2ec;
+  --muted: #262626;
+  --muted-foreground: #a3a3a3;
+  --accent: #b79b78;
+  --accent-foreground: #171717;
+  --destructive: #d4555b;
+  --border: #2a2a2a;
+  --input: #2a2a2a;
+  --ring: #b79b78;
+  --chart-1: #b79b78;
+  --chart-2: #f5f2ec;
+  --chart-3: #a3a3a3;
+  --chart-4: #d8c7ad;
+  --chart-5: #777777;
+  --sidebar: #141414;
+  --sidebar-foreground: #f5f2ec;
+  --sidebar-primary: #f5f2ec;
+  --sidebar-primary-foreground: #171717;
+  --sidebar-accent: #262626;
+  --sidebar-accent-foreground: #f5f2ec;
+  --sidebar-border: #2a2a2a;
+  --sidebar-ring: #b79b78;
+}
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
