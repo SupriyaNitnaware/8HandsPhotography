@@ -1,4 +1,4 @@
-import { Resend } from "resend"
+import { createTransport } from "nodemailer"
 
 const escapeHtml = (value = "") =>
   String(value)
@@ -9,7 +9,7 @@ const escapeHtml = (value = "") =>
     .replace(/'/g, "&#039;")
 
 const formatRow = (label, value) => {
-  const safe = value && String(value).trim() ? escapeHtml(value) : "Not provided"
+  const safe = value && String(value).trim() ? escapeHtml(value) : "Not Provided"
   return `
     <tr>
       <td style="padding:10px 0;border-bottom:1px solid #E8E4DD;width:180px;color:#777777;font-size:14px;">${label}</td>
@@ -66,28 +66,48 @@ const buildEmailHtml = (data) => {
 </html>`
 }
 
+let transporter
+
+function getTransporter() {
+  if (transporter) return transporter
+
+  const host = process.env.SMTP_HOST
+  const port = Number(process.env.SMTP_PORT) || 587
+  const user = process.env.SMTP_USER
+  const pass = process.env.SMTP_PASS
+  const secure = process.env.SMTP_SECURE === "true"
+
+  if (!host || !user || !pass) {
+    throw new Error("SMTP service is not configured.")
+  }
+
+  transporter = createTransport({
+    host,
+    port,
+    secure,
+    auth: { user, pass },
+  })
+
+  return transporter
+}
+
 export async function sendContactEmail(data) {
-  const apiKey = process.env.RESEND_API_KEY
   const from = process.env.CONTACT_FROM_EMAIL
   const to = process.env.CONTACT_RECEIVER_EMAIL
 
-  if (!apiKey || !from || !to) {
+  if (!from || !to) {
     throw new Error("Email service is not configured.")
   }
 
-  const resend = new Resend(apiKey)
+  const transport = getTransporter()
 
-  const { error } = await resend.emails.send({
+  await transport.sendMail({
     from,
-    to: [to],
-    reply_to: data.email,
-    subject: "New Photography Enquiry – 8 Hands Photography",
+    to,
+    replyTo: data.email,
+    subject: "New Customer Enquiry | 8 Hands Photography",
     html: buildEmailHtml(data),
   })
-
-  if (error) {
-    throw new Error(error.message || "Email provider rejected the request.")
-  }
 
   return true
 }

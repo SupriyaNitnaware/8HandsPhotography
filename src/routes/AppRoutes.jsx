@@ -8,6 +8,7 @@ import Portfolio from "@/pages/Portfolio"
 import ProjectDetails from "@/pages/ProjectDetails"
 import Team from "@/pages/Team"
 import Contact from "@/pages/Contact"
+import Booking from "@/pages/Booking"
 
 function AppRoutes() {
   return (
@@ -21,6 +22,7 @@ function AppRoutes() {
         <Route path="/gallery" element={<Portfolio />} />
         <Route path="/team" element={<Team />} />
         <Route path="/contact" element={<Contact />} />
+        <Route path="/booking" element={<Booking />} />
       </Route>
     </Routes>
   )

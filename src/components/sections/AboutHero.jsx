@@ -6,7 +6,7 @@ import { hero } from "@/data/about"
 
 function AboutHero() {
   return (
-    <section className="relative flex min-h-[60vh] items-center overflow-hidden">
+    <section className="relative flex min-h-[85vh] items-center overflow-hidden">
       <img
         src={hero.image}
         alt={hero.imageAlt}
